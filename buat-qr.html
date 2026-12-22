@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat QR Code Surat Untuk Dikirim</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Consolas, "Courier New", monospace;
+      color: #6b0f35;
+      background-color: #ffb6d3;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #ffd9e8 0%, #ffb6d3 60%, #ff94be 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+    .card {
+      width: min(100%, 480px);
+      background: #fff8fa;
+      border: 4px solid #6b0f35;
+      box-shadow: inset 0 0 0 3px #ffd6e7, 8px 8px 0 #6b0f35;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+    .desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .qr-box {
+      padding: 12px;
+      background: #ffffff;
+      border: 3px solid #6b0f35;
+      box-shadow: 4px 4px 0 #6b0f35;
+    }
+    #qr-canvas {
+      display: block;
+      width: 220px;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .field {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    input[type="url"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 3px solid #6b0f35;
+      background: #ffffff;
+      color: #6b0f35;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      appearance: none;
+      border: 3px solid #500724;
+      background: linear-gradient(180deg, #ff5c8a 0%, #e11d48 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #500724;
+    }
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #500724;
+    }
+    .tip {
+      font-size: 11.5px;
+      line-height: 1.5;
+      background: #ffe4ee;
+      border: 2px solid #6b0f35;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>♥ QR CODE SURAT UNTUK DIKIRIM ♥</h1>
+    <p class="desc">
+      Halaman ini terpisah dari surat utama (tidak muncul di tampilan penerima).
+      Tempel link web surat Anda, lalu unduh gambar QR-nya untuk langsung dikirim.
+    </p>
+
+    <div class="qr-box">
+      <canvas id="qr-canvas"></canvas>
+    </div>
+
+    <div class="field">
+      <label for="url-input">Masukkan Link Surat (URL Hosting atau IP Wi-Fi):</label>
+      <input
+        type="url"
+        id="url-input"
+        spellcheck="false"
+        placeholder="https://nama-surat-anda.netlify.app"
+      />
+    </div>
+
+    <div class="actions">
+      <button type="button" id="download-btn">Unduh QR Code (.png)</button>
+    </div>
+
+    <div class="tip">
+      <strong>Cara supaya bisa di-scan dari mana saja:</strong><br />
+      1. Upload folder <code>animasi-foto-mata</code> ke hosting gratis seperti
+      <strong>Netlify Drop</strong> (app.netlify.com/drop) atau <strong>GitHub Pages</strong>.<br />
+      2. Tempel link <code>https://...</code> yang didapat ke kolom di atas.<br />
+      3. Klik <strong>Unduh QR Code (.png)</strong> lalu kirim gambar QR tersebut ke orang yang dituju.
+    </div>
+  </main>
+
+  <script src="qrcode.js"></script>
+  <script>
+    const qrCanvas = document.getElementById("qr-canvas");
+    const urlInput = document.getElementById("url-input");
+    const downloadBtn = document.getElementById("download-btn");
+
+    const defaultUrl = window.location.href.replace(/buat-qr\.html.*$/i, "index.html");
+    urlInput.value = defaultUrl;
+
+    function updateQR() {
+      const target = urlInput.value.trim() || defaultUrl;
+      window.drawQRCode(qrCanvas, target, {
+        size: 260,
+        fg: "#6b0f35",
+        bg: "#ffffff",
+        quiet: 3,
+      });
+    }
+
+    urlInput.addEventListener("input", updateQR);
+    updateQR();
+
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "qr-surat-untukmu.png";
+      link.href = qrCanvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
