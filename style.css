@@ -40,7 +40,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(18px, env(safe-area-inset-top)) 16px calc(134px + env(safe-area-inset-bottom));
+  padding: max(22px, env(safe-area-inset-top)) 16px max(26px, env(safe-area-inset-bottom));
   overflow-y: auto;
   overflow-x: hidden;
   background-color: var(--pink-2);
@@ -89,7 +89,7 @@ body {
 .cover-container {
   position: relative;
   z-index: 2;
-  width: min(100%, 540px);
+  width: min(100%, 560px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,18 +103,18 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(12px, 2.4vh, 20px);
+  gap: clamp(16px, 3vh, 24px);
 }
 
 .cover-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 16px;
+  padding: 8px 18px;
   background: #fff5f8;
   border: 3px solid var(--pixel-ink);
   box-shadow: 4px 4px 0 var(--pixel-ink);
-  font-size: clamp(11.5px, 2.8vw, 14.5px);
+  font-size: clamp(12px, 2.9vw, 15px);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--pixel-ink);
@@ -137,8 +137,8 @@ body {
   border: none;
   background: transparent;
   position: relative;
-  width: clamp(210px, 52vw, 286px);
-  height: clamp(138px, 34vw, 188px);
+  width: clamp(230px, 60vw, 310px);
+  height: clamp(152px, 40vw, 204px);
   cursor: pointer;
   perspective: 900px;
   filter: drop-shadow(6px 8px 0 rgba(107, 15, 53, 0.32));
@@ -168,7 +168,7 @@ body {
   height: 76%;
   background: #ffffff;
   border: 3px solid var(--pixel-ink);
-  padding: 10px 12px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -178,7 +178,7 @@ body {
 }
 
 .letter-peek-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--pixel-red);
@@ -222,8 +222,8 @@ body {
   top: 52%;
   transform: translate(-50%, -50%);
   z-index: 4;
-  width: 46px;
-  height: 42px;
+  width: 48px;
+  height: 44px;
   display: grid;
   place-items: center;
   background: #fff0f5;
@@ -256,21 +256,21 @@ body {
 
 /* Kotak Dialog RPG / Mario */
 .romantic-card {
-  width: min(100%, 490px);
-  padding: clamp(14px, 3.2vw, 20px);
+  width: min(100%, 510px);
+  padding: clamp(16px, 3.6vw, 22px);
   background: #fff8fa;
   border: 4px solid var(--pixel-ink);
   box-shadow: inset 0 0 0 3px #ffd6e7, 6px 6px 0 var(--pixel-ink);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .romantic-quote {
   text-align: justify;
-  font-size: clamp(12.5px, 2.8vw, 14.5px);
-  line-height: 1.6;
+  font-size: clamp(13px, 3vw, 15px);
+  line-height: 1.65;
   font-weight: 600;
   color: var(--pixel-ink);
 }
@@ -281,11 +281,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: 11px 24px;
   background: linear-gradient(180deg, #ff5c8a 0%, #e11d48 100%);
   color: #ffffff;
   font-family: inherit;
-  font-size: clamp(12.5px, 2.8vw, 14px);
+  font-size: clamp(13px, 3vw, 14px);
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -316,8 +316,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(6px, 1.4vh, 10px);
-  padding: max(12px, env(safe-area-inset-top)) 14px calc(124px + env(safe-area-inset-bottom));
+  gap: clamp(8px, 1.8vh, 14px);
+  padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
   background:
     radial-gradient(circle at 50% 42%, rgba(168, 36, 94, 0.58) 0%, rgba(92, 16, 52, 0.65) 42%, rgba(20, 4, 12, 0.94) 76%, #000000 100%),
     linear-gradient(165deg, #52102e 0%, #270716 52%, #000000 100%);
@@ -401,7 +401,7 @@ body {
 
 #title-canvas {
   display: block;
-  width: clamp(195px, 58vw, 390px);
+  width: clamp(210px, 64vw, 430px);
   height: auto;
   image-rendering: pixelated;
   filter: drop-shadow(0 6px 18px rgba(255, 77, 121, 0.42));
@@ -427,7 +427,7 @@ body {
 
 .portrait-stage {
   position: relative;
-  width: min(94vw, 940px);
+  width: min(94vw, 980px);
   max-height: 100%;
   aspect-ratio: 1024 / 575;
   transform-style: preserve-3d;
@@ -443,180 +443,6 @@ body {
   height: 100%;
   object-fit: contain;
   image-rendering: pixelated;
-}
-
-/* ==========================================================================
-   PEMUTAR SPOTIFY PERSISTEN (HALAMAN DEPAN & ISI SURAT)
-   ========================================================================== */
-.spotify-persistent {
-  position: fixed;
-  bottom: max(10px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 25;
-  width: min(94vw, 380px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.spotify-bar-head {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-}
-
-.spotify-change-btn {
-  appearance: none;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 5px 11px;
-  cursor: pointer;
-  transition: transform 0.12s ease, filter 0.15s ease;
-}
-
-.spotify-change-btn:active {
-  transform: translateY(2px);
-}
-
-.spotify-dock {
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
-}
-
-#spotify-iframe {
-  display: block;
-}
-
-/* Tema Widget saat berada di Halaman Depan Pink Retro */
-body.is-cover .spotify-change-btn {
-  background: #fff5f8;
-  color: var(--pixel-ink);
-  border: 2px solid var(--pixel-ink);
-  box-shadow: 3px 3px 0 var(--pixel-ink);
-}
-
-body.is-cover .spotify-dock {
-  border: 3px solid var(--pixel-ink);
-  box-shadow: 4px 4px 0 var(--pixel-ink);
-  background: #282828;
-}
-
-/* Tema Widget saat berada di Halaman Isi Surat Pink Gelap */
-body:not(.is-cover) .spotify-change-btn {
-  background: var(--panel);
-  color: #ffe4ee;
-  border: 2px solid rgba(255, 165, 198, 0.42);
-  box-shadow: 3px 3px 0 rgba(255, 77, 121, 0.35);
-}
-
-body:not(.is-cover) .spotify-dock {
-  border: 2px solid rgba(255, 133, 173, 0.42);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
-  background: rgba(15, 5, 10, 0.78);
-}
-
-/* Modal Ganti Lagu Spotify */
-.spotify-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(12, 2, 7, 0.76);
-  backdrop-filter: blur(6px);
-}
-
-.spotify-modal.is-hidden {
-  display: none;
-}
-
-.spotify-modal-card {
-  width: min(100%, 440px);
-  background: #230815;
-  border: 4px solid #ff85a1;
-  box-shadow: 6px 6px 0 #000000;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  color: #ffe4ee;
-}
-
-.spotify-modal-card h2 {
-  font-size: 16px;
-  letter-spacing: 0.04em;
-}
-
-.spotify-modal-desc {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #f9cbd9;
-}
-
-.spotify-modal-desc code {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-.spotify-url-input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 2px solid #ff85a1;
-  background: #12040b;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 12.5px;
-  outline: none;
-}
-
-.spotify-url-input:focus {
-  border-color: #ffffff;
-}
-
-.spotify-error {
-  font-size: 11.5px;
-  color: #fda4af;
-}
-
-.spotify-error.is-hidden {
-  display: none;
-}
-
-.spotify-modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.modal-btn {
-  appearance: none;
-  border: 2px solid #000000;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 8px 15px;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 #000000;
-}
-
-.modal-btn-cancel {
-  background: #4a152e;
-  color: #ffe4ee;
-}
-
-.modal-btn-save {
-  background: #ff2e63;
-  color: #ffffff;
 }
 
 /* Keyframes */
@@ -703,28 +529,15 @@ body:not(.is-cover) .spotify-dock {
   }
 }
 
-@keyframes controlsFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (max-height: 580px) {
+@media (max-height: 540px) {
   .cover-screen {
     align-items: flex-start;
   }
   .studio {
-    gap: 4px;
-    padding-top: 8px;
-    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 8px 10px 12px;
   }
   #title-canvas {
-    width: clamp(145px, 30vw, 220px);
-  }
-  .spotify-persistent {
-    width: min(94vw, 330px);
+    width: clamp(160px, 34vw, 250px);
   }
 }

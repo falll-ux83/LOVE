@@ -1,4 +1,7 @@
 (() => {
+  // Audio Latar Belakang MP3 (tanpa widget, terus berputar dari halaman depan hingga isi surat)
+  const bgMusic = document.getElementById("bg-music");
+
   // Elemen Halaman Depan (Surat Retro, Bintang Pixel, Hati 8-Bit)
   const coverScreen = document.getElementById("cover-screen");
   const coverDecorCanvas = document.getElementById("cover-decor-canvas");
@@ -8,7 +11,7 @@
   const openLetterBtn = document.getElementById("open-letter-btn");
   const sealCanvas = document.getElementById("seal-canvas");
 
-  // Elemen Halaman Isi Surat (Potret Retro Mario + I LOVE YOU + Hujan Hati + Spotify)
+  // Elemen Halaman Isi Surat (Potret Retro Mario + I LOVE YOU + Hujan Hati)
   const portraitScreen = document.getElementById("portrait-screen");
   const backToLetterBtn = document.getElementById("back-to-letter-btn");
   const canvas = document.getElementById("gl-canvas");
@@ -16,18 +19,6 @@
   const heartsCtx = heartsCanvas.getContext("2d");
   const titleCanvas = document.getElementById("title-canvas");
   const stage = document.getElementById("portrait-stage");
-
-  // Elemen Spotify Player & Modal
-  const spotifyIframe = document.getElementById("spotify-iframe");
-  const openSpotifyModalBtn = document.getElementById("open-spotify-modal-btn");
-  const closeSpotifyModalBtn = document.getElementById("close-spotify-modal-btn");
-  const saveSpotifyBtn = document.getElementById("save-spotify-btn");
-  const spotifyModal = document.getElementById("spotify-modal");
-  const spotifyUrlInput = document.getElementById("spotify-url-input");
-  const spotifyError = document.getElementById("spotify-error");
-
-  const DEFAULT_SPOTIFY_URL = "https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v";
-  const SPOTIFY_STORAGE_KEY = "retro_surat_spotify_url";
 
   const IMG_W = 1024;
   const IMG_H = 575;
@@ -43,74 +34,66 @@
   let isOpeningTransition = false;
 
   // ---------------------------------------------------------------------------
-  // Pemutar Lagu Spotify Dinamis (Bisa Ganti Link Kapan Saja + Simpan di URL/Storage)
+  // Pemutar Lagu MP3 Otomatis Tanpa Widget
   // ---------------------------------------------------------------------------
-  function parseSpotifyEmbedUrl(rawUrl) {
-    if (!rawUrl) return null;
-    const text = rawUrl.trim();
-    const urlMatch = text.match(
-      /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/i
-    );
-    if (urlMatch) {
-      return `https://open.spotify.com/embed/${urlMatch[1].toLowerCase()}/${urlMatch[2]}?utm_source=generator&theme=0`;
-    }
-    const uriMatch = text.match(/^spotify:(track|album|playlist|episode):([a-zA-Z0-9]+)$/i);
-    if (uriMatch) {
-      return `https://open.spotify.com/embed/${uriMatch[1].toLowerCase()}/${uriMatch[2]}?utm_source=generator&theme=0`;
-    }
-    return null;
+  let musicStarted = false;
+  let playInFlight = false;
+  let fadeTimer = null;
+
+  function fadeInVolume() {
+    if (fadeTimer) clearInterval(fadeTimer);
+    const targetVol = 0.85;
+    bgMusic.volume = 0.05;
+    fadeTimer = setInterval(() => {
+      if (bgMusic.volume < targetVol - 0.05) {
+        bgMusic.volume = Math.min(targetVol, bgMusic.volume + 0.05);
+      } else {
+        bgMusic.volume = targetVol;
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }, 60);
   }
 
-  function loadSpotifySong() {
-    const params = new URLSearchParams(window.location.search);
-    const fromQuery = params.get("song") || params.get("lagu");
-    let saved = null;
-    try {
-      saved = localStorage.getItem(SPOTIFY_STORAGE_KEY);
-    } catch {
-      saved = null;
+  function startBackgroundMusic() {
+    if (!bgMusic || playInFlight || (musicStarted && !bgMusic.paused)) return;
+    playInFlight = true;
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          playInFlight = false;
+          musicStarted = true;
+          fadeInVolume();
+          removeUnlockListeners();
+        })
+        .catch(() => {
+          playInFlight = false;
+          // Diblokir oleh kebijakan autoplay browser -> tunggu interaksi pertama user
+        });
+    } else {
+      playInFlight = false;
     }
-
-    const chosen = fromQuery || saved || DEFAULT_SPOTIFY_URL;
-    const embed = parseSpotifyEmbedUrl(chosen) || parseSpotifyEmbedUrl(DEFAULT_SPOTIFY_URL);
-    spotifyIframe.src = embed;
-    spotifyUrlInput.value = parseSpotifyEmbedUrl(chosen) ? chosen : DEFAULT_SPOTIFY_URL;
   }
 
-  loadSpotifySong();
+  function unlockOnGesture() {
+    startBackgroundMusic();
+  }
 
-  openSpotifyModalBtn.addEventListener("click", () => {
-    spotifyError.classList.add("is-hidden");
-    spotifyModal.classList.remove("is-hidden");
-    spotifyUrlInput.focus();
-  });
+  function removeUnlockListeners() {
+    window.removeEventListener("pointerdown", unlockOnGesture);
+    window.removeEventListener("touchend", unlockOnGesture);
+    window.removeEventListener("click", unlockOnGesture);
+    window.removeEventListener("keydown", unlockOnGesture);
+  }
 
-  closeSpotifyModalBtn.addEventListener("click", () => {
-    spotifyModal.classList.add("is-hidden");
-  });
+  window.addEventListener("pointerdown", unlockOnGesture, { passive: true });
+  window.addEventListener("touchend", unlockOnGesture, { passive: true });
+  window.addEventListener("click", unlockOnGesture);
+  window.addEventListener("keydown", unlockOnGesture);
 
-  spotifyModal.addEventListener("click", (e) => {
-    if (e.target === spotifyModal) {
-      spotifyModal.classList.add("is-hidden");
-    }
-  });
-
-  saveSpotifyBtn.addEventListener("click", () => {
-    const raw = spotifyUrlInput.value.trim();
-    const embed = parseSpotifyEmbedUrl(raw);
-    if (!embed) {
-      spotifyError.classList.remove("is-hidden");
-      return;
-    }
-    spotifyError.classList.add("is-hidden");
-    spotifyIframe.src = embed;
-    try {
-      localStorage.setItem(SPOTIFY_STORAGE_KEY, raw);
-    } catch {
-      // Abaikan jika storage dibatasi browser
-    }
-    spotifyModal.classList.add("is-hidden");
-  });
+  // Coba putar langsung saat halaman dibuka
+  startBackgroundMusic();
 
   // ---------------------------------------------------------------------------
   // Bitmap Pixel 8-Bit (Hati, Bintang, Huruf I LOVE YOU)
@@ -251,8 +234,9 @@
     }
   }
 
-  // Transisi buka & tutup surat (widget Spotify tetap hidup tanpa putus)
+  // Transisi buka & tutup surat (lagu MP3 tetap lanjut tanpa putus)
   function openLetter() {
+    startBackgroundMusic();
     if (isOpeningTransition || isPortraitActive) return;
     isOpeningTransition = true;
     envelopeTrigger.classList.add("is-opening");
@@ -276,7 +260,6 @@
   function closeLetter() {
     if (isOpeningTransition || !isPortraitActive) return;
     isPortraitActive = false;
-    spotifyModal.classList.add("is-hidden");
     portraitScreen.classList.remove("is-visible");
     portraitScreen.classList.add("is-hidden");
     portraitScreen.setAttribute("aria-hidden", "true");
@@ -420,7 +403,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 3. WebGL Shader Retro Pixel Art (Transparent Background ke Pink Gelap-Hitam)
+  // 3. WebGL Shader Retro Pixel Art Berwarna (Transparent Background ke Pink Gelap-Hitam)
   // ---------------------------------------------------------------------------
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -551,7 +534,6 @@
       vec3 c3 = sampleAnimatedPhoto(cellCenter + vec2( sub.x,  sub.y));
       vec3 avgColor = (c0 + c1 + c2 + c3) * 0.25;
 
-      // Area hitam murni bawaan foto (RGB 0,0,0) dibuat transparan agar menyatu dengan latar pink gelap
       float maxCh = max(avgColor.r, max(avgColor.g, avgColor.b));
       float bgAlpha = smoothstep(0.008, 0.038, maxCh);
       if (bgAlpha < 0.01) {

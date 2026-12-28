@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-cover">
+  <!-- Musik latar belakang MP3 tanpa widget (otomatis & loop terus-menerus) -->
+  <audio id="bg-music" src="lagu.mp3" loop autoplay preload="auto"></audio>
+
   <!-- HALAMAN DEPAN: Surat Retro Pixel Art, Latar Pink, Hati 8-Bit & Bintang Berkedip -->
   <section class="cover-screen" id="cover-screen" aria-label="Halaman depan surat">
     <canvas id="cover-decor-canvas" aria-hidden="true"></canvas>
@@ -28,7 +31,7 @@
         >
           <span class="envelope-back"></span>
           <span class="letter-peek">
-            <span class="letter-peek-title">FOR LOVE ♥</span>
+            <span class="letter-peek-title">FOR YOU ♥</span>
             <span class="letter-peek-line"></span>
             <span class="letter-peek-line short"></span>
           </span>
@@ -41,15 +44,15 @@
 
         <div class="romantic-card">
           <p class="romantic-quote">
-            “Sebelum mengawali tahun baru, aku pengen ngasih hadiah yang tidak seberapa ini untuk orang yang aku sayang.
+            “Sebelum mengawali tahun baru, aku pengen kasih hadiah untuk orang yang aku sayang.
             <p class="romantic-quote">
-              Sudah gak terasa yaa kita LDR hampir 2 bulan lebih hehe, aku selalu kangen kita jalan bareng, ketawa bareng, makan bareng, semua ntah dari senang sampai sedihnya aku selalu mengingat momen-momen itu, dan selama kita terpisahkan oleh jarak ini banyak juga cerita yang pasti bakal seru kita ceritakan kembali saat kita ketemu nanti.
-              </p> 
-            <p class="romantic-quote">
-              Makasih yaa sudah selalu ngasih kabar di tiap hari tengah kesibukan kita masing-masing, tetap menjaga kehangatan hubungan kita ini dengan saling tukar kabar.
+              Sudah gak terasa yaa kita LDR udah lumayan lama yaa hehe, aku selalu kangen kita jalan bareng, ketawa bareng, makan bareng, semua ntah dari senang sampai sedihnya aku selalu ingat sama momen-momen itu, dan selama kita terpisahkan oleh jarak ini banyak juga cerita yang pasti bakal seru buat kita ceritain kembali saat kita ketemu nanti.
               </p>
             <p class="romantic-quote">
-              Aku memang gak jago buat kata-kata manis tapi dengan ini aku harap sayangg suka.”
+              Makasih sudah selalu ngasih kabar di tiap hari tengah kesibukan kita masing-masing, tetap menjaga hubungan kita ini dengan saling tukar kabar sehari-hari ngapain aja, sampai hal-hal random yang kita bahas. Aku harap hubungan kita ini tetap hangat dan selalu saling menguatkan satu sama lain sampai waktu yang mempersatukan kita lagi.
+              </p>
+            <p class="romantic-quote">
+              Aku memang gak jago buat kata-kata manis tapi dengan ini aku harap sayang suka.”
               </p>
               <p class="romantic-quote">
                 <span>Love Falah</span>
@@ -57,7 +60,7 @@
               </p>
           </p>
           <button type="button" class="open-btn" id="open-letter-btn">
-            <span>BUKA SURAT</span>
+            <span>▶ BUKA SURAT</span>
             <span aria-hidden="true">♥</span>
           </button>
         </div>
@@ -85,56 +88,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Pemutar Spotify Persisten (Tampil di Halaman Depan & Tetap Terputar Saat Surat Dibuka) -->
-  <aside class="spotify-persistent" aria-label="Pemutar musik Spotify">
-    <div class="spotify-bar-head">
-      <button type="button" class="spotify-change-btn" id="open-spotify-modal-btn">
-        ♫ Ganti Lagu Spotify
-      </button>
-    </div>
-    <div class="spotify-dock">
-      <iframe
-        id="spotify-iframe"
-        title="Lagu latar Spotify"
-        style="border-radius: 10px"
-        width="100%"
-        height="80"
-        frameborder="0"
-        allowfullscreen=""
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-      ></iframe>
-    </div>
-  </aside>
-
-  <!-- Modal Ganti Link Lagu Spotify (Bisa Dibuka dari Halaman Depan & Isi Surat) -->
-  <div class="spotify-modal is-hidden" id="spotify-modal" role="dialog" aria-modal="true" aria-labelledby="spotify-modal-title">
-    <div class="spotify-modal-card">
-      <h2 id="spotify-modal-title">♫ Ganti Lagu Spotify</h2>
-      <p class="spotify-modal-desc">
-        Tempel link lagu/playlist dari Spotify (contoh: <code>https://open.spotify.com/track/...</code>).
-      </p>
-      <input
-        type="url"
-        id="spotify-url-input"
-        class="spotify-url-input"
-        spellcheck="false"
-        placeholder="https://open.spotify.com/track/..."
-      />
-      <p class="spotify-error is-hidden" id="spotify-error">
-        Link tidak valid. Pastikan link berasal dari open.spotify.com (track, album, atau playlist).
-      </p>
-      <div class="spotify-modal-actions">
-        <button type="button" class="modal-btn modal-btn-cancel" id="close-spotify-modal-btn">
-          Batal
-        </button>
-        <button type="button" class="modal-btn modal-btn-save" id="save-spotify-btn">
-          Pasang Lagu ♥
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script src="photo-data.js"></script>
   <script src="script.js"></script>
